@@ -1,0 +1,6 @@
+node_modules/
+dist/
+.astro/
+.designkit/
+docs/tasks/*/STATE.json
+.DS_Store

@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://khoinh-work.github.io/nonprofit-demo/sitemap-index.xml

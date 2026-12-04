@@ -1,0 +1,12 @@
+---
+// Night-sky header band for inner pages. Use <em> inside the title slot for the amber phrase.
+import Sky from './Sky.astro';
+const { intro } = Astro.props;
+---
+<Sky count={3} class="page-sky" />
+<div class="wrap">
+  <div class="page-hero">
+    <h1 class="page-title"><slot /></h1>
+    {intro && <p class="lead">{intro}</p>}
+  </div>
+</div>

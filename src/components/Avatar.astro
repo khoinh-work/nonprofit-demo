@@ -1,0 +1,21 @@
+---
+// Illustrated team avatar built from design tokens. Not a photo of a real person.
+const { name, skin = 'peach', hair = 'ink', shirt = 'primary', style = 'short' } = Astro.props;
+const c = (token) => `fill:var(--color-${token})`;
+---
+<svg class="avatar" viewBox="0 0 200 200" preserveAspectRatio="xMidYMid slice" role="img" aria-label={`Illustrated portrait of ${name}`}>
+  <rect width="200" height="200" style="fill:var(--color-night-2)" />
+  <circle cx="100" cy="92" r="74" style="fill:var(--color-night-3)" />
+  <circle cx="152" cy="46" r="9" style="fill:var(--color-primary)" opacity=".9" />
+  {style === 'bun' && <circle cx="100" cy="42" r="20" style={c(hair)} />}
+  {style === 'bob' && <path d="M56 96c0-34 20-54 44-54s44 20 44 54v34H56z" style={c(hair)} />}
+  <path d="M34 200c0-38 30-58 66-58s66 20 66 58z" style={c(shirt)} />
+  <rect x="88" y="122" width="24" height="30" rx="10" style={c(skin)} />
+  <ellipse cx="100" cy="96" rx="34" ry="38" style={c(skin)} />
+  {style === 'short' && <path d="M64 92c-2-30 14-46 36-46s38 16 36 46c-8-16-20-24-36-24s-28 8-36 24z" style={c(hair)} />}
+  {style === 'bun' && <path d="M64 96c-4-30 12-48 36-48s40 18 36 48c-6-18-18-28-36-28s-30 10-36 28z" style={c(hair)} />}
+  {style === 'bob' && <path d="M62 98c0-32 16-50 38-50s38 18 38 50c-12-10-22-26-26-34c-10 14-30 26-50 34z" style={c(hair)} />}
+  {style === 'flat' && <path d="M66 86c0-26 14-40 34-40s34 14 34 40c-10-8-20-12-34-12s-24 4-34 12z" style={c(hair)} />}
+  <circle cx="87" cy="98" r="3.4" style="fill:var(--color-night)" /><circle cx="113" cy="98" r="3.4" style="fill:var(--color-night)" />
+  <path d="M88 114q12 9 24 0" fill="none" style="stroke:var(--color-night)" stroke-width="3" stroke-linecap="round" />
+</svg>

@@ -1,0 +1,80 @@
+---
+import '@fontsource-variable/fraunces/wght.css';
+import '@fontsource-variable/fraunces/wght-italic.css';
+import '@fontsource-variable/plus-jakarta-sans/wght.css';
+import '../styles/tokens.css';
+import '../styles/global.css';
+import frauncesWoff2 from '@fontsource-variable/fraunces/files/fraunces-latin-wght-normal.woff2?url';
+import jakartaWoff2 from '@fontsource-variable/plus-jakarta-sans/files/plus-jakarta-sans-latin-wght-normal.woff2?url';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import { org } from '../data/site.js';
+import { url } from '../lib/url.js';
+
+const { title, description, closing = true } = Astro.props;
+const fullTitle = title.includes(org.short) ? title : `${title} — ${org.name}`;
+const canonical = new URL(Astro.url.pathname, Astro.site).href;
+const ogImage = new URL(url('/og.png'), Astro.site).href;
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <meta name="theme-color" content="#0B1826" />
+    <link rel="icon" href={url('/favicon.svg')} type="image/svg+xml" />
+    <link rel="icon" href={url('/favicon.png')} type="image/png" sizes="64x64" />
+    <link rel="apple-touch-icon" href={url('/apple-touch-icon.png')} />
+    <link rel="sitemap" href={url('/sitemap-index.xml')} />
+    <link rel="preload" href={frauncesWoff2} as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href={jakartaWoff2} as="font" type="font/woff2" crossorigin />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={org.name} />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Paper lanterns glowing above a lit bridge at night" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <script is:inline>document.documentElement.classList.add('js');</script>
+  </head>
+  <body>
+    <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+      <defs>
+        <radialGradient id="lantern-glow" cx="50%" cy="55%" r="60%">
+          <stop offset="0" style="stop-color:var(--color-glow)" />
+          <stop offset=".55" style="stop-color:var(--color-primary)" />
+          <stop offset="1" style="stop-color:var(--color-primary-deep)" />
+        </radialGradient>
+        <symbol id="lantern" viewBox="0 0 60 92">
+          <path d="M30 0v12" style="stroke:var(--color-primary)" stroke-width="1.5" />
+          <rect x="20" y="11" width="20" height="6" rx="2" style="fill:var(--color-wood)" />
+          <path d="M14 19q16-6 32 0q9 26 0 52q-16 6-32 0q-9-26 0-52z" fill="url(#lantern-glow)" />
+          <path d="M30 17v56M22 18q-7 27 0 54M38 18q7 27 0 54" style="stroke:var(--color-primary-deep)" stroke-width="1" fill="none" opacity=".55" />
+          <rect x="20" y="73" width="20" height="6" rx="2" style="fill:var(--color-wood)" />
+          <path d="M30 79v11" style="stroke:var(--color-primary)" stroke-width="1.5" />
+        </symbol>
+      </defs>
+    </svg>
+    <a class="skip" href="#main">Skip to content</a>
+    <Header />
+    <main id="main" tabindex="-1">
+      <div class="top night">
+        <div class="stars" aria-hidden="true"></div>
+        <slot name="hero" />
+      </div>
+      <slot name="below-hero"><div class="dawn short" aria-hidden="true"></div></slot>
+      <slot />
+    </main>
+    <Footer closing={closing} />
+    <script>
+      import '../scripts/site.js';
+      import '../scripts/motion.js';
+    </script>
+  </body>
+</html>

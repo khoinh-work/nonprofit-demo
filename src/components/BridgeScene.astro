@@ -1,0 +1,42 @@
+---
+// The lit bridge that spans the bottom of a night section. Geometry is computed at build time.
+// `id` keeps gradient ids unique when the scene appears twice on a page.
+const { id = 'b' } = Astro.props;
+const arcY = (x) => { const t = (x + 20) / 1480; return 190 - 460 * t * (1 - t); };
+const hangers = [];
+for (let x = 20; x <= 1420; x += 40) { const y = arcY(x); if (190 - y > 6) hangers.push({ x, y: y.toFixed(1) }); }
+const lamps = [];
+for (let x = 120; x <= 1320; x += 120) lamps.push(x);
+---
+<svg class="bridge" viewBox="0 0 1440 270" preserveAspectRatio="xMidYMax slice" aria-hidden="true" focusable="false">
+  <defs>
+    <radialGradient id={`${id}-lamp`}>
+      <stop offset="0" style="stop-color:var(--color-glow)" />
+      <stop offset=".4" style="stop-color:var(--color-primary)" />
+      <stop offset="1" style="stop-color:var(--color-primary);stop-opacity:0" />
+    </radialGradient>
+    <linearGradient id={`${id}-water`} x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" style="stop-color:var(--color-night);stop-opacity:0" />
+      <stop offset="1" style="stop-color:var(--color-night)" />
+    </linearGradient>
+  </defs>
+  <g style="stroke:var(--color-steel-dim)" stroke-width="1.5">
+    {hangers.map((h) => <path d={`M${h.x} ${h.y}V190`} />)}
+  </g>
+  <path class="bridge-arc" d="M-20 190Q720 -40 1460 190" fill="none" style="stroke:var(--color-steel)" stroke-width="5" pathLength="1" />
+  <rect x="-20" y="188" width="1480" height="7" style="fill:var(--color-steel)" />
+  <rect x="-20" y="195" width="1480" height="3" style="fill:var(--color-line-night)" />
+  <g style="fill:var(--color-line-night)">
+    <rect x="236" y="195" width="18" height="75" /><rect x="711" y="195" width="18" height="75" /><rect x="1186" y="195" width="18" height="75" />
+  </g>
+  <g>
+    {lamps.map((x) => (
+      <g class="lamp">
+        <circle cx={x} cy="204" r="16" fill={`url(#${id}-lamp)`} />
+        <circle cx={x} cy="204" r="3.2" style="fill:var(--color-glow)" />
+      </g>
+    ))}
+  </g>
+  <rect x="0" y="215" width="1440" height="55" fill={`url(#${id}-water)`} />
+  <path d="M150 232h60M420 246h90M700 236h44M980 250h80M1230 234h52" style="stroke:var(--color-primary)" stroke-width="2" stroke-linecap="round" opacity=".35" />
+</svg>

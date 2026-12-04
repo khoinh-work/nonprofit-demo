@@ -1,0 +1,108 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import DemoStatus from '../components/DemoStatus.astro';
+import { url } from '../lib/url.js';
+---
+<Base
+  title="Get involved"
+  description="Volunteer, partner or fundraise with Lantern Bridge Community Fund. Sign up to volunteer in two minutes. Demo site for a fictional nonprofit."
+>
+  <PageHero slot="hero" intro="Two hours a month is enough. So is a spare room, a van, or a birthday you would rather give away.">
+    Pick up a lantern. <em>There is one for you.</em>
+  </PageHero>
+
+  <section class="section tight" aria-labelledby="ways-title">
+    <div class="wrap">
+      <h2 class="visually-hidden" id="ways-title">Ways to get involved</h2>
+      <ul class="ways">
+        <li class="card" data-reveal>
+          <div class="card-body">
+            <svg class="icon" viewBox="0 0 44 44" aria-hidden="true"><path d="M22 37S7 28 7 17a8 8 0 0 1 15-4a8 8 0 0 1 15 4c0 11-15 20-15 20z" /></svg>
+            <h3 class="title">Volunteer</h3>
+            <p>Pack boxes, tutor a fourth-grader, drive a neighbor to the clinic, or dig in the garden. We train you and work around your week.</p>
+            <a href="#volunteer">Sign up below</a>
+          </div>
+        </li>
+        <li class="card" data-reveal>
+          <div class="card-body">
+            <svg class="icon" viewBox="0 0 44 44" aria-hidden="true"><path d="M4 30h36M8 30V19a14 14 0 0 1 28 0v11M16 30v-9M22 30V18M28 30v-9" /></svg>
+            <h3 class="title">Partner</h3>
+            <p>Schools, clinics, shops and congregations host programs, share space, and send us families who need a hand. Tell us what you have.</p>
+            <a href={url('/contact/')}>Start a conversation</a>
+          </div>
+        </li>
+        <li class="card" data-reveal>
+          <div class="card-body">
+            <svg class="icon" viewBox="0 0 44 44" aria-hidden="true"><path d="M22 4v6M15 10h14M13 13q9-4 18 0q5 11 0 22q-9 4-18 0q-5-11 0-22zM15 36h14M22 37v4" /></svg>
+            <h3 class="title">Fundraise</h3>
+            <p>Run a lantern walk, a bake sale, or a workplace match. We send a kit with posters, a giving page, and a thank-you for every donor.</p>
+            <a href={url('/donate/')}>See what a gift provides</a>
+          </div>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="section tight" id="volunteer" aria-labelledby="volunteer-title">
+    <div class="wrap form-layout">
+      <div class="prose" data-reveal>
+        <h2 class="headline" id="volunteer-title">Volunteer sign-up</h2>
+        <p class="lead">Tell us a little about you and we will find a shift that fits.</p>
+        <ul class="checks">
+          <li>A 45-minute welcome session, monthly</li>
+          <li>Shifts from two hours, days or evenings</li>
+          <li>Families and teens 14+ welcome with an adult</li>
+        </ul>
+        <p class="note">This form is a demo. It checks what you type in your browser and sends nothing.</p>
+      </div>
+      <form class="panel form" data-demo-form novalidate aria-labelledby="volunteer-title">
+        <div class="row2">
+          <div class="field">
+            <label for="v-name">Full name</label>
+            <input id="v-name" name="name" type="text" autocomplete="name" required data-msg="Please tell us your name." aria-describedby="v-name-err" />
+            <p class="error" id="v-name-err"></p>
+          </div>
+          <div class="field">
+            <label for="v-email">Email</label>
+            <input id="v-email" name="email" type="email" autocomplete="email" required data-msg="Please enter your email address." aria-describedby="v-email-err" />
+            <p class="error" id="v-email-err"></p>
+          </div>
+        </div>
+        <div class="row2">
+          <div class="field">
+            <label for="v-phone">Phone <span class="opt">(optional)</span></label>
+            <input id="v-phone" name="phone" type="tel" autocomplete="tel" />
+          </div>
+          <div class="field">
+            <label for="v-interest">I would like to help with</label>
+            <select id="v-interest" name="interest" required data-msg="Please choose an area." aria-describedby="v-interest-err">
+              <option value="">Choose an area</option>
+              <option>Food Support</option>
+              <option>After-School Tutoring</option>
+              <option>Senior Care Visits</option>
+              <option>Job Skills Workshops</option>
+              <option>Community Garden</option>
+              <option>Wherever I am needed</option>
+            </select>
+            <p class="error" id="v-interest-err"></p>
+          </div>
+        </div>
+        <div class="field">
+          <label for="v-note">Anything we should know? <span class="opt">(optional)</span></label>
+          <textarea id="v-note" name="note" rows="4" aria-describedby="v-note-hint"></textarea>
+          <p class="hint" id="v-note-hint">Days you are free, languages you speak, skills you would like to use.</p>
+        </div>
+        <div class="field">
+          <div class="check">
+            <input id="v-agree" name="agree" type="checkbox" required data-msg="Please confirm you are 18 or older, or signing up with an adult." aria-describedby="v-agree-err" />
+            <label for="v-agree">I am 18 or older, or I am signing up with a parent or guardian.</label>
+          </div>
+          <p class="error" id="v-agree-err"></p>
+        </div>
+        <button class="btn btn-primary" type="submit">Sign me up</button>
+        <DemoStatus detail="Your details passed the checks and were cleared. On a real site this would reach the volunteer coordinator." />
+      </form>
+    </div>
+  </section>
+</Base>

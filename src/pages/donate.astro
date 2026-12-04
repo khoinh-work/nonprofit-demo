@@ -1,0 +1,103 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import Lantern from '../components/Lantern.astro';
+import { gifts } from '../data/site.js';
+
+const faqs = [
+  { q: 'Is this a real donation page?', a: 'No. This is a demo website for a fictional organization. The Donate button opens a notice and no payment details are ever requested or collected.' },
+  { q: 'How would payments work on a real site?', a: 'The form would hand off to a payment provider such as Stripe, PayPal or Givebutter. Card details are typed into the provider’s secure page, never stored on the nonprofit’s own site.' },
+  { q: 'Can I give monthly?', a: 'Yes. Choose “Monthly” above. On a real site you could change or cancel a monthly gift at any time from the receipt email.' },
+  { q: 'Is my gift tax-deductible?', a: 'For a registered charity it usually is, and a receipt is emailed straight away. Lantern Bridge is fictional, so there is nothing to deduct here.' },
+  { q: 'Where does the money go?', a: 'In this illustrative budget, 86 cents of every dollar goes to programs, 9 cents to running the office, and 5 cents to fundraising.' },
+];
+---
+<Base
+  title="Donate"
+  description="See what $25, $50 or $100 provides at Lantern Bridge Community Fund. Demo donation page for a fictional nonprofit — no payment is taken."
+>
+  <PageHero slot="hero" intro="Choose an amount and see what it does. This page is a demo: nothing is charged and no card details are asked for.">
+    Your gift <em>lights the way.</em>
+  </PageHero>
+
+  <section class="section tight" aria-labelledby="give-title">
+    <div class="wrap donate-layout" data-donate data-gifts={JSON.stringify(gifts)}>
+      <div class="panel form">
+        <h2 class="headline" id="give-title">Make a gift</h2>
+
+        <fieldset>
+          <legend class="legend">How often</legend>
+          <div class="seg">
+            <label><input type="radio" name="frequency" value="once" checked />One time</label>
+            <label><input type="radio" name="frequency" value="monthly" />Monthly</label>
+          </div>
+        </fieldset>
+
+        <fieldset>
+          <legend class="legend">Amount</legend>
+          <div class="chips">
+            <label><input type="radio" name="amount" value="25" />$25</label>
+            <label><input type="radio" name="amount" value="50" checked />$50</label>
+            <label><input type="radio" name="amount" value="100" />$100</label>
+            <label><input type="radio" name="amount" value="custom" />Other</label>
+          </div>
+        </fieldset>
+
+        <div class="field" hidden>
+          <label for="custom-amount">Other amount, in US dollars</label>
+          <div class="custom-amount">
+            <span aria-hidden="true">$</span>
+            <input id="custom-amount" name="custom" type="number" inputmode="numeric" min="1" max="100000" step="1" placeholder="75" aria-describedby="custom-amount-err" />
+          </div>
+          <p class="error" id="custom-amount-err"></p>
+        </div>
+
+        <button class="btn btn-primary btn-block" type="button" data-donate-btn aria-haspopup="dialog">Donate $50</button>
+        <p class="note">Demo only. No payment is taken and nothing you enter leaves this page.</p>
+        <noscript><p class="note">The demo notice needs JavaScript. Without it this button does nothing — and still takes no payment.</p></noscript>
+      </div>
+
+      <div>
+        <div class="impact on-night" aria-live="polite">
+          <p class="amount" data-out="amount">$50</p>
+          <p class="provides" data-out="provides">Your gift provides a full grocery box for two families.</p>
+          <div class="lights" aria-hidden="true">
+            {Array.from({ length: 8 }).map((_, i) => <Lantern class={i < 2 ? 'on' : ''} />)}
+          </div>
+          <p class="note">One lantern for every $25.</p>
+        </div>
+        <ul class="gift-list">
+          {gifts.map((g) => (
+            <li><b>${g.amount}</b><span>provides {g.provides}.</span></li>
+          ))}
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="section tight" aria-labelledby="faq-title">
+    <div class="wrap">
+      <div class="section-head" data-reveal>
+        <h2 class="headline" id="faq-title">Questions about giving</h2>
+      </div>
+      <div class="faq" data-reveal>
+        {faqs.map((f) => (
+          <details>
+            <summary>{f.q}</summary>
+            <p>{f.a}</p>
+          </details>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <dialog class="modal" id="donate-dialog" aria-labelledby="donate-dialog-title">
+    <form method="dialog" class="modal-body">
+      <Lantern />
+      <h2 id="donate-dialog-title">Demo only</h2>
+      <p>In a real project this connects to Stripe / PayPal / Givebutter.</p>
+      <p class="summary"></p>
+      <button class="btn btn-primary" type="submit" autofocus>Close</button>
+    </form>
+  </dialog>
+</Base>

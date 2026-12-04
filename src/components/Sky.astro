@@ -1,0 +1,13 @@
+---
+// Floating lanterns. `count` picks how many; `class` positions the set (see .page-sky / .closing in global.css).
+import Lantern from './Lantern.astro';
+const { count = 5, class: cls = '' } = Astro.props;
+const depths = [0.9, 0.55, 0.4, 0.25, 0.15];
+---
+<div class={`sky ${cls}`} aria-hidden="true">
+  {depths.slice(0, count).map((depth, i) => (
+    <div class={`lan-wrap l${i + 1}`} data-depth={depth}>
+      <div class="lan"><Lantern /></div>
+    </div>
+  ))}
+</div>

@@ -1,0 +1,136 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import Sky from '../components/Sky.astro';
+import BridgeScene from '../components/BridgeScene.astro';
+import Lantern from '../components/Lantern.astro';
+import { programs, stats } from '../data/site.js';
+import { url } from '../lib/url.js';
+
+const number = new Intl.NumberFormat('en-US');
+const [big, ...small] = programs.slice(0, 3);
+const hangers = [];
+for (let x = 80; x <= 1120; x += 40) { const t = (x - 40) / 1120; hangers.push({ x, y: (190 - 400 * t * (1 - t)).toFixed(1) }); }
+---
+<Base
+  title="Lantern Bridge Community Fund — a light for every neighbor"
+  description="Lantern Bridge Community Fund helps east-side families with groceries, tutoring, senior visits and job skills. Demo site for a fictional nonprofit."
+>
+  <Fragment slot="hero">
+    <Sky count={5} />
+    <BridgeScene id="hero" />
+    <div class="wrap">
+      <div class="hero">
+        <h1 class="display">No neighbor should have to cross <em>in the dark.</em></h1>
+        <p class="lead">Lantern Bridge Community Fund walks alongside families through the hard stretch — with groceries, tutoring, senior visits, and job skills — until they reach steady ground.</p>
+        <div class="cta-row">
+          <a class="btn btn-primary" href={url('/donate/')}>Donate</a>
+          <a class="btn btn-ghost" href={url('/get-involved/')}>Get involved</a>
+        </div>
+      </div>
+    </div>
+  </Fragment>
+
+  <Fragment slot="below-hero">
+    <section class="stats on-night" aria-label="Our impact">
+      <div class="wrap">
+        <ul>
+          {stats.map((s) => (
+            <li><b data-count={s.value}>{number.format(s.value)}</b><span>{s.label}</span></li>
+          ))}
+        </ul>
+      </div>
+    </section>
+    <div class="dawn" aria-hidden="true"></div>
+  </Fragment>
+
+  <section class="section tight" aria-labelledby="programs-title">
+    <div class="wrap">
+      <div class="section-head" data-reveal>
+        <h2 class="headline" id="programs-title">Ways across, open to anyone who needs one</h2>
+        <p class="lead">Every program is free, run by neighbors, and built around one question: what would get this family to the other side?</p>
+      </div>
+      <div class="feature-grid">
+        <article class="card lift big" data-reveal>
+          <Image class="card-photo" src={big.photo} alt={big.alt} widths={[480, 800, 1200]} sizes="(max-width: 880px) 100vw, 640px" style={`object-position:${big.position}`} />
+          <div class="card-body">
+            <h3 class="title"><a class="stretch" href={url('/programs/') + '#' + big.slug}>{big.name}</a></h3>
+            <p>{big.summary}</p>
+            <p class="figure">{big.figure}</p>
+          </div>
+        </article>
+        {small.map((p) => (
+          <article class="card lift small" data-reveal>
+            <Image class="card-photo" src={p.photo} alt={p.alt} widths={[320, 640, 900]} sizes="(max-width: 640px) 100vw, 220px" style={`object-position:${p.position}`} />
+            <div class="card-body">
+              <h3 class="title"><a class="stretch" href={url('/programs/') + '#' + p.slug}>{p.name}</a></h3>
+              <p>{p.summary}</p>
+              <p class="figure">{p.figure}</p>
+            </div>
+          </article>
+        ))}
+      </div>
+      <div class="more-row" data-reveal>
+        <a class="btn btn-outline" href={url('/programs/')}>See all programs</a>
+        <span class="note">Fourteen programs in all, from a community garden to a winter clothing closet.</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="crossing" aria-labelledby="crossing-title">
+    <div class="crossing-panel on-night">
+      <div class="wrap">
+        <h2 class="headline" id="crossing-title">How a family gets across</h2>
+        <p class="lead">Nobody fills in a stack of forms. One conversation starts it, and one neighbor stays with the family the whole way.</p>
+        <ol class="steps">
+          <li><h3>Reach out</h3><p>Call, write, or walk into the Ferry Street office. A volunteer listens first.</p></li>
+          <li><h3>Get matched</h3><p>Within a week, the family is paired with the programs that fit and one steady contact.</p></li>
+          <li><h3>Reach steady ground</h3><p>We check in monthly until the family says it no longer needs us. Many come back to volunteer.</p></li>
+        </ol>
+      </div>
+      <div class="crossing-stage" aria-hidden="true">
+        <svg class="span" viewBox="0 0 1200 260" focusable="false">
+          <defs>
+            <radialGradient id="sunrise" cx="100%" cy="100%" r="60%">
+              <stop offset="0" style="stop-color:var(--color-peach);stop-opacity:.55" />
+              <stop offset=".5" style="stop-color:var(--color-clay);stop-opacity:.25" />
+              <stop offset="1" style="stop-color:var(--color-clay);stop-opacity:0" />
+            </radialGradient>
+          </defs>
+          <rect width="1200" height="260" fill="url(#sunrise)" />
+          <g style="stroke:var(--color-steel-dim)" stroke-width="1.5">
+            {hangers.map((h) => <path d={`M${h.x} ${h.y}V190`} />)}
+          </g>
+          <path d="M40 190Q600 -10 1160 190" fill="none" style="stroke:var(--color-steel)" stroke-width="5" />
+          <rect x="0" y="188" width="1200" height="7" style="fill:var(--color-steel)" />
+          <g style="fill:var(--color-line-night)"><rect x="290" y="195" width="16" height="65" /><rect x="592" y="195" width="16" height="65" /><rect x="894" y="195" width="16" height="65" /></g>
+          <path d="M0 260v-52q40-22 90-14l30 66z" style="fill:var(--color-night)" />
+          <path d="M1200 260v-60q-50-24-110-12l-30 72z" style="fill:var(--color-night)" />
+          <g transform="translate(1108 150)">
+            <path d="M0 40V18L22 0l22 18v22z" style="fill:var(--color-night-3)" />
+            <rect x="15" y="20" width="14" height="14" rx="2" style="fill:var(--color-primary)" />
+          </g>
+        </svg>
+        <div class="walker"><div class="lan"><Lantern /></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="voice-title">
+    <div class="wrap">
+      <h2 class="visually-hidden" id="voice-title">In a neighbor’s words</h2>
+      <figure class="quote" data-reveal>
+        <Lantern />
+        <div>
+          <blockquote>
+            <p>“The grocery box got us through March. The tutor got my son through fourth grade. Now I pack boxes on Saturdays, because somebody held the light for me first.”</p>
+          </blockquote>
+          <figcaption>
+            Dana R., Food Support participant, now a volunteer
+            <span class="note">Illustrative example written for this demo — not a real person or a real quote.</span>
+          </figcaption>
+        </div>
+      </figure>
+    </div>
+  </section>
+</Base>

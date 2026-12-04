@@ -1,0 +1,38 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import { programs } from '../data/site.js';
+import { url } from '../lib/url.js';
+---
+<Base
+  title="Programs & services"
+  description="Food support, after-school tutoring, senior care visits, job skills workshops and more — free programs from Lantern Bridge, a fictional nonprofit (demo)."
+>
+  <PageHero slot="hero" intro="Six of our fourteen programs. All are free, none ask for proof of need, and you can join more than one.">
+    Programs that meet families <em>where they are.</em>
+  </PageHero>
+
+  <section class="section tight" aria-labelledby="list-title">
+    <div class="wrap">
+      <h2 class="visually-hidden" id="list-title">Programs and services</h2>
+      <ul class="program-grid">
+        {programs.map((p, i) => (
+          <li class="card" id={p.slug} data-reveal>
+            <Image class="card-photo" src={p.photo} alt={p.alt} widths={[400, 640, 800]} sizes="(max-width: 640px) 100vw, (max-width: 1000px) 50vw, 380px" loading={i < 3 ? 'eager' : 'lazy'} style={`object-position:${p.position}`} />
+            <div class="card-body">
+              <h3 class="title">{p.name}</h3>
+              <p>{p.summary}</p>
+              <p class="when">{p.when}</p>
+              <p class="figure">{p.figure}</p>
+            </div>
+          </li>
+        ))}
+      </ul>
+      <div class="more-row" data-reveal>
+        <a class="btn btn-outline" href={url('/contact/')}>Ask about a program</a>
+        <span class="note">Figures are illustrative — Lantern Bridge is a fictional organization.</span>
+      </div>
+    </div>
+  </section>
+</Base>

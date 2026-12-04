@@ -1,0 +1,94 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import Avatar from '../components/Avatar.astro';
+import Lantern from '../components/Lantern.astro';
+import volunteers from '../assets/photos/volunteers.jpg';
+import { team } from '../data/site.js';
+
+const values = [
+  { name: 'Neighbors first', text: 'The people closest to a problem lead the answer. Half our board has used a program.' },
+  { name: 'Dignity at the door', text: 'No proof of need, no waiting-room speeches. If you came, you belong.' },
+  { name: 'Stay the whole way', text: 'One box of groceries is help. Walking with a family until it is steady is the work.' },
+  { name: 'Open books', text: 'Every dollar and every hour is published each quarter, in plain language.' },
+];
+---
+<Base
+  title="About us"
+  description="The story, mission, vision and values of Lantern Bridge Community Fund, and the neighbors who run it. Demo site for a fictional nonprofit."
+>
+  <PageHero slot="hero" intro="Lantern Bridge started with one porch light and a pot of soup. It is still run by the people who live here.">
+    Neighbors, holding a light <em>for neighbors.</em>
+  </PageHero>
+
+  <section class="section tight" aria-labelledby="story-title">
+    <div class="wrap split">
+      <div class="arch-photo" data-reveal>
+        <Image src={volunteers} alt="Volunteers in matching shirts unpacking boxes of food aid outdoors" widths={[420, 640, 900]} sizes="(max-width: 880px) 420px, 480px" loading="eager" />
+      </div>
+      <div class="prose" data-reveal>
+        <h2 class="headline" id="story-title">Our story</h2>
+        <p>In the winter of 2014 the footbridge over the Eastbank canal lost its lights, and the walk home from the bus got longer and darker. A retired ferry mechanic named Odile Marsh hung a paper lantern on her porch at the foot of the bridge and left a pot of soup beside it.</p>
+        <p>By spring there were lanterns on forty porches and a rota for the soup. The lanterns became a pantry, the pantry became a tutoring table, and the neighbors who came for help started coming back to give it.</p>
+        <p>Today the fund runs fourteen programs out of a former ferry office on the same street. The bridge has its lights back. We kept the lanterns.</p>
+        <p class="note">Lantern Bridge is a fictional organization created for this demo. The story, people and figures are illustrative.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section tight" aria-label="Mission and vision">
+    <div class="wrap pair">
+      <article class="card night-card on-night" data-reveal>
+        <div class="card-body">
+          <h2 class="headline">Our mission</h2>
+          <p>To walk with east-side families through hard times — with food, learning, care and work — until they reach steady ground.</p>
+        </div>
+      </article>
+      <article class="card" data-reveal>
+        <div class="card-body">
+          <h2 class="headline">Our vision</h2>
+          <p>A neighborhood where nobody crosses a hard stretch alone, and everyone who was once carried gets the chance to carry a light.</p>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section class="section tight" aria-labelledby="values-title">
+    <div class="wrap">
+      <div class="section-head" data-reveal>
+        <h2 class="headline" id="values-title">What we hold to</h2>
+      </div>
+      <dl class="values" data-reveal>
+        {values.map((v) => (
+          <div>
+            <Lantern />
+            <dt>{v.name}</dt>
+            <dd>{v.text}</dd>
+          </div>
+        ))}
+      </dl>
+    </div>
+  </section>
+
+  <section class="section tight" aria-labelledby="team-title">
+    <div class="wrap">
+      <div class="section-head" data-reveal>
+        <h2 class="headline" id="team-title">The people behind the lanterns</h2>
+        <p class="lead">Four staff and eighty-five volunteers. Names and portraits are illustrative.</p>
+      </div>
+      <ul class="team">
+        {team.map((m) => (
+          <li class="card" data-reveal>
+            <Avatar name={m.name} skin={m.skin} hair={m.hair} shirt={m.shirt} style={m.style} />
+            <div class="card-body">
+              <h3>{m.name}</h3>
+              <p class="role">{m.role}</p>
+              <p class="bio">{m.bio}</p>
+            </div>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+</Base>

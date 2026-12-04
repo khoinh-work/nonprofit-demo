@@ -1,0 +1,61 @@
+---
+import Lantern from './Lantern.astro';
+import Sky from './Sky.astro';
+import BridgeScene from './BridgeScene.astro';
+import { nav, org } from '../data/site.js';
+import { url } from '../lib/url.js';
+const { closing = true } = Astro.props;
+
+// The closing band never links to the page the visitor is already on.
+const here = Astro.url.pathname.replace(/\/?$/, '/');
+const all = [
+  { href: '/donate/', label: 'Donate' },
+  { href: '/get-involved/', label: 'Get involved' },
+  { href: '/contact/', label: 'Contact us' },
+];
+const actions = all.filter((a) => url(a.href) !== here).slice(0, 2);
+---
+{closing && (
+  <section class="night closing" aria-labelledby="closing-title">
+    <div class="stars" aria-hidden="true"></div>
+    <Sky count={3} />
+    <BridgeScene id="foot" />
+    <div class="wrap">
+      <div class="inner" data-reveal>
+        <h2 class="headline" id="closing-title">Somebody on your street needs a light tonight.</h2>
+        <p class="lead">Twenty-five dollars or two hours a month is enough to carry one.</p>
+        <div class="cta-row">
+          {actions.map((a, i) => (
+            <a class={`btn ${i === 0 ? 'btn-primary' : 'btn-ghost'}`} href={url(a.href)}>{a.label}</a>
+          ))}
+        </div>
+      </div>
+    </div>
+  </section>
+)}
+<footer class="site-footer on-night">
+  <div class="wrap">
+    <div class="cols">
+      <div>
+        <a class="brand" href={url('/')}><Lantern />{org.short}</a>
+        <p>A neighbor-run fund that walks with east-side families through the hard stretch, until they reach steady ground.</p>
+      </div>
+      <nav aria-label="Footer">
+        <h2>Explore</h2>
+        <ul>
+          {nav.map((item) => <li><a href={url(item.href)}>{item.label}</a></li>)}
+          <li><a href={url('/donate/')}>Donate</a></li>
+        </ul>
+      </nav>
+      <div>
+        <h2>Visit or write</h2>
+        <address>
+          {org.address[0]}<br />{org.address[1]}<br />
+          <a href={`mailto:${org.email}`}>{org.email}</a><br />
+          <a href={`tel:${org.phone.replace(/[^0-9]/g, '')}`}>{org.phone}</a>
+        </address>
+      </div>
+    </div>
+    <p class="legal">Demo website — fictional organization. Built by Khoi Nguyen Huy.</p>
+  </div>
+</footer>

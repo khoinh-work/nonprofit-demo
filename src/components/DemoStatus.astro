@@ -1,0 +1,11 @@
+---
+// Confirmation shown after a demo form passes client-side validation. Nothing is sent.
+const { detail } = Astro.props;
+---
+<div class="status" role="status" tabindex="-1">
+  <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9" /><path d="M8 12.5l2.8 2.8L16 9.5" /></svg>
+  <div>
+    <strong>Demo — message not sent</strong>
+    <p>{detail}</p>
+  </div>
+</div>
