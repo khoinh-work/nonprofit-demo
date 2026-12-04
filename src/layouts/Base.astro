@@ -20,6 +20,10 @@ const ogImage = new URL(url('/og.png'), Astro.site).href;
 <html lang="en">
   <head>
     <meta charset="utf-8" />
+    <!-- GitHub Pages cannot send response headers, so the policy ships as meta tags.
+         The sha256 value is the hash of the one inline script at the end of <head>; update it if that script changes. -->
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-/x7W7R75k8Roq0WaVRQX9blP4OufE5xbAdzklGxsgpw='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'" />
+    <meta name="referrer" content="strict-origin-when-cross-origin" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{fullTitle}</title>
     <meta name="description" content={description} />
